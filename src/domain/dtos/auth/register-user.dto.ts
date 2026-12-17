@@ -3,11 +3,20 @@ import { regularExp } from "../../../config";
 
 
 export class RegisterUserDto {
-    constructor(
-        public name: string,
-        public email: string,
-        public password: string
-    ){}
+    /** @example "John Doe" */
+  public name: string;
+
+  /** @example "user@example.com" */
+  public email: string;
+
+  /** @example "123456" */
+  public password: string;
+
+  constructor(name: string, email: string, password: string) {
+    this.name = name;
+    this.email = email;
+    this.password = password;
+  }
 
     static create(object: {[key:string]:any}): [string | undefined, RegisterUserDto | undefined] {
         const {name, email, password} = object;

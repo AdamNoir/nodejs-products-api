@@ -69,7 +69,7 @@
 				"type": "object",
 				"additionalProperties": false
 			},
-			"RegisterRequestBody": {
+			"RegisterUserDto": {
 				"properties": {
 					"name": {
 						"type": "string",
@@ -114,9 +114,9 @@
 		"securitySchemes": {}
 	},
 	"info": {
-		"title": "Node Express Mongo API",
+		"title": "Products Mongo API",
 		"version": "1.0.0",
-		"description": "API documentation for Node Express Mongo",
+		"description": "API documentation for Products Mongo",
 		"license": {
 			"name": "ISC"
 		},
@@ -169,7 +169,7 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"$ref": "#/components/schemas/RegisterRequestBody"
+								"$ref": "#/components/schemas/RegisterUserDto"
 							}
 						}
 					}

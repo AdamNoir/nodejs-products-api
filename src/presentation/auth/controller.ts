@@ -2,14 +2,6 @@ import { Body, Controller, Get, Path, Post, Response, Route, SuccessResponse, Ta
 import { CustomError, LoginUserDto, RegisterUserDto } from '../../domain';
 import { AuthService } from '../services/auth.service';
 
-export interface RegisterRequestBody {
-    /** @example "John Doe" */
-    name: string;
-    /** @example "user@example.com" */
-    email: string;
-    /** @example "123456" */
-    password: string;
-}
 
 export interface LoginRequestBody {
     /** @example "user@example.com" */
@@ -52,7 +44,7 @@ export class AuthController extends Controller {
     @SuccessResponse('201', 'User registered successfully')
     @Response<ErrorResponse>(400, 'Bad request / validation error')
     @Response<ErrorResponse>(500, 'Internal server error')
-    public async registerUser(@Body() body: RegisterRequestBody): Promise<AuthResponse> {
+    public async registerUser(@Body() body: RegisterUserDto): Promise<AuthResponse> {
         const [error, registerUserDto] = RegisterUserDto.create(body);
 
         if (error) {
