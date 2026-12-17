@@ -1,4 +1,4 @@
-import { bcryptAdapter } from '../../config';
+import { bcryptAdapter, JwtAdapter } from '../../config';
 import { UserModel } from '../../data';
 import { CustomError, LoginUserDto, UserEntity } from '../../domain';
 import { RegisterUserDto } from '../../domain/dtos/auth/register-user.dto';
@@ -18,9 +18,12 @@ export class AuthService{
             await user.save();
 
             const {password, ...rest} = UserEntity.fromObject(user);
+            const token = await JwtAdapter.generateToken({id: rest.id, email: rest.email});
+            if(!token) throw CustomError.internalServer('Errore while creating token');
+
             return {
                 user: rest,
-                token: 'abc'
+                token: token
             };
         }catch(error){
             throw CustomError.internalServer(`${error}`);
@@ -37,9 +40,11 @@ export class AuthService{
             //const user = new UserModel(loginUserDto);
             if(!bcryptAdapter.compare(loginUserDto.password!, existUser.password!)) throw CustomError.forbbiden('password not correct');
             const {password, ...rest} = UserEntity.fromObject(existUser);
+            const token = await JwtAdapter.generateToken({id: rest.id, email: rest.email});
+            if(!token) throw CustomError.internalServer('Errore while creating token');
             return {
                 user: rest,
-                token: 'abc'
+                token: token
             }
         }catch(error){
             throw CustomError.internalServer(`${error}`);
