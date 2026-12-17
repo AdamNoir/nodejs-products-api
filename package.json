@@ -8,13 +8,15 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsx watch --clear-screen src/app.ts",
-    "build": "rimraf ./dist && tsc",
-    "start": "npm run build && node dist/app.js"
+    "dev": "npm run tsoa:gen && tsx watch --clear-screen src/app.ts",
+    "build": "rimraf ./dist && npm run tsoa:gen && tsc",
+    "start": "npm run build && node dist/app.js",
+    "tsoa:gen": "tsoa spec-and-routes"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/swagger-ui-express": "^4.1.8",
     "rimraf": "^6.1.5",
     "ts-node-dev": "^2.0.0",
     "tsx": "^4.23.16",
@@ -25,6 +27,8 @@
     "dotenv": "^18.0.10",
     "env-var": "^8.0.0",
     "express": "^5.3.0",
-    "mongoose": "^9.13.6"
+    "mongoose": "^9.13.6",
+    "swagger-ui-express": "^5.0.1",
+    "tsoa": "^7.0.0-rc.0"
   }
 }

@@ -13,7 +13,7 @@ This is still a no-serious-intentions practice repository—not meant to be ente
 - [MongoDB](https://www.mongodb.com/): Document-oriented NoSQL database used to store users and products.
 - [Mongoose](https://mongoosejs.org/): Object Data Modeling (ODM) library for MongoDB and Node.js used to define schemas and queries.
 - [Docker](https://www.docker.com/): Containerization platform for running MongoDB and supporting services consistently across environments.
-- [Swagger](https://swagger.io/): OpenAPI-based tooling for documenting and exploring the REST API endpoints.
+- [tsoa](https://tsoa-community.github.io/docs/): TypeScript-first framework and CLI that generates Express routes and OpenAPI specifications from typed controllers and decorators.
 
 ## Commands
 
@@ -35,6 +35,15 @@ docker compose up -d
 ```
 
 Make sure the database is ready and the connection settings in .env match your Docker configuration.
+
+## API Documentation
+Interactive API documentation is available through Swagger UI.
+
+Once the application is running, open:
+
+**http://localhost:3000/api/docs**
+
+Swagger lets you explore available endpoints, inspect request and response schemas, and execute requests directly from your browser.
 
 ## API Endpoints (So far...)
 

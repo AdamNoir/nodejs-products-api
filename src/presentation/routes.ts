@@ -1,12 +1,10 @@
 import { Router } from "express";
-import { AuthRoutes } from "./auth/routes";
+import { RegisterRoutes } from "../generated/routes";
 
-
-export class AppRoutes{
-    static get routes(): Router{
+export class AppRoutes {
+    static get routes(): Router {
         const router = Router();
-
-        router.use('/api/auth', AuthRoutes.routes);
+        RegisterRoutes(router);
         return router;
     }
 }
