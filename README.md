@@ -13,11 +13,10 @@ This is still a no-serious-intentions practice repository—not meant to be ente
 - [MongoDB](https://www.mongodb.com/): Document-oriented NoSQL database used to store users and products.
 - [Mongoose](https://mongoosejs.org/): Object Data Modeling (ODM) library for MongoDB and Node.js used to define schemas and queries.
 - [Docker](https://www.docker.com/): Containerization platform for running MongoDB and supporting services consistently across environments.
-- [Swagger](https://swagger.io/): OpenAPI-based tooling for documenting and exploring the REST API endpoints.
 
 ## Commands
 
-All commands are run from the root of the project in a terminal (`pnpm` or `npm`):
+All commands are run from the root of the project in a terminal:
 
 | Command | Action |
 | :--- | :--- |
