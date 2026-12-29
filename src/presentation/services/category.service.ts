@@ -1,6 +1,7 @@
 import { CategoryModel } from '../../data';
 import { CustomError, UserEntity } from '../../domain';
 import { CreateCategoryDto } from '../../domain/dtos/category/create-category.dto';
+import { PaginationDto } from '../../domain/dtos/pagination.dto';
 
 
 
@@ -29,8 +30,26 @@ export class CategoryService{
         }
     }
 
-    public async getCategories(){
-        const categories = await CategoryModel.find();
-        return categories;
+    public async getCategories(paginationDto: PaginationDto){
+        const { page, limit, skip } = paginationDto;
+        const [categories, total] = await Promise.all([
+        CategoryModel.find()
+            .skip(skip)
+            .limit(limit)
+            .sort({ _id: 1 }),
+        CategoryModel.countDocuments(),
+        ]);
+
+        const totalPages = Math.ceil(total / limit);
+
+        return {
+        page,
+        limit,
+        total,
+        totalPages,
+        hasNextPage: page < totalPages,
+        hasPrevPage: page > 1,
+        data: categories,
+        };
     }
 }

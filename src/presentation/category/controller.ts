@@ -2,6 +2,7 @@
 import { Request, Response } from "express"
 import { CreateCategoryDto, CustomError } from "../../domain";
 import { CategoryService } from "../services/category.service";
+import { PaginationDto } from "../../domain/dtos/pagination.dto";
 
 
 export class CategoryController{
@@ -31,8 +32,15 @@ export class CategoryController{
     }
 
     public getCategory = async(req: Request, res: Response) => {
+        const [error, paginationDto] = PaginationDto.create(req.query);
+
+        if (error || !paginationDto) {
+            res.status(400).json({ error });
+            return;
+        }
+
         try{
-            const categories = await this.categoryService.getCategories();
+            const categories = await this.categoryService.getCategories(paginationDto);
             return res.status(200).json(categories);
         }catch(error){
             return this.handleError(error, res);
