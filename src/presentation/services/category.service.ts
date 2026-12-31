@@ -30,11 +30,11 @@ export class CategoryService{
         }
     }
 
-    public async getCategories(paginationDto: PaginationDto){
-        const { page, limit, skip } = paginationDto;
+    public async getCategories(page: number, limit: number){
+        
         const [categories, total] = await Promise.all([
         CategoryModel.find()
-            .skip(skip)
+            .skip(page)
             .limit(limit)
             .sort({ _id: 1 }),
         CategoryModel.countDocuments(),
