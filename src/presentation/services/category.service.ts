@@ -29,27 +29,31 @@ export class CategoryService{
             throw CustomError.internalServer(`${error}`);
         }
     }
+    
+    public async getCategories(page: number, limit: number) {
+    const safePage = Number.isFinite(page) && page > 0 ? Math.floor(page) : 1;
+    const safeLimit = Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 100) : 10;
+    const skip = (safePage - 1) * safeLimit;
 
-    public async getCategories(page: number, limit: number){
-        
-        const [categories, total] = await Promise.all([
-        CategoryModel.find()
-            .skip(page)
-            .limit(limit)
-            .sort({ _id: 1 }),
-        CategoryModel.countDocuments(),
-        ]);
+    const [categories, total] = await Promise.all([
+      CategoryModel.find()
+        .skip(skip)
+        .limit(safeLimit)
+        .sort({ _id: 1 })
+        .lean(),
+      CategoryModel.countDocuments(),
+    ]);
 
-        const totalPages = Math.ceil(total / limit);
+    const totalPages = total === 0 ? 0 : Math.ceil(total / safeLimit);
 
-        return {
-        page,
-        limit,
-        total,
-        totalPages,
-        hasNextPage: page < totalPages,
-        hasPrevPage: page > 1,
-        data: categories,
-        };
-    }
+    return {
+      page: safePage,
+      limit: safeLimit,
+      total,
+      totalPages,
+      hasNextPage: safePage < totalPages,
+      hasPrevPage: totalPages > 0 && safePage > 1,
+      data: categories,
+    };
+  }
 }

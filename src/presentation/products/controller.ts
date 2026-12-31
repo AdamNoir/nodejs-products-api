@@ -28,24 +28,25 @@ export class ProductController{
         }
     }
 
-    public getProducts = async(req: Request, res: Response) => {
-        const {page = 1, limit = 10} = req.query;
-        const [error, paginationDto] = PaginationDto.create(+page, +limit);
+    public getProducts = async (req: Request, res: Response) => {
+    const { page = 1, limit = 10 } = req.query;
+    const [error, paginationDto] = PaginationDto.create(Number(page), Number(limit));
 
-        if(error){
-            res.status(400).json({error});
-            return;
-        }
-
-        try{
-            const products = await this.productService.getProducts(+page, +limit);
-            return res.status(200).json({products});
-        }catch(error){
-            return this.handleError(error, res);
-        }
-
-        
+    if (error || !paginationDto) {
+        res.status(400).json({ error });
+        return;
     }
+
+    try {
+        const products = await this.productService.getProducts(
+        paginationDto.page,
+        paginationDto.limit,
+        );
+        return res.status(200).json({ products });
+    } catch (err) {
+        return this.handleError(err, res);
+    }
+    };
 
     public getProduct = async(req: Request, res: Response) => {
         const id = req.params.id;

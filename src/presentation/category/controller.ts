@@ -31,16 +31,19 @@ export class CategoryController{
     }
 
     public getCategory = async(req: Request, res: Response) => {
-        const {page = 1, limit = 10} = req.query;
-        const [error, paginationDto] = PaginationDto.create(+page, +limit);
+        const { page = 1, limit = 10 } = req.query;
+        const [error, paginationDto] = PaginationDto.create(Number(page), Number(limit));
 
-        if (error) {
+        if (error || !paginationDto) {
             res.status(400).json({ error });
             return;
         }
 
         try{
-            const categories = await this.categoryService.getCategories(+page, +limit);
+            const categories = await this.categoryService.getCategories( 
+                paginationDto.page,
+                paginationDto.limit,
+            );
             return res.status(200).json(categories);
         }catch(error){
             return this.handleError(error, res);
